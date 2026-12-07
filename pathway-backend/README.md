@@ -24,16 +24,15 @@ A comprehensive mental wellness platform built with Django (backend) and React (
 ## 🛠️ Technology Stack
 
 ### Backend
-- **Django 4.2.27** - Web framework
+- **Django 5.0** - Web framework
 - **Django REST Framework** - API development
-- **SQLite** - Database (for Django auth and relational data)
-- **Mongoengine** - MongoDB ODM (for flexible data)
-- **Anthropic Claude API** - AI companion
+- **PostgreSQL** (`psycopg2-binary`) - Single relational database for all apps & auth
+- **NVIDIA NIM API** - AI companion
 - **JWT Authentication** - Secure token-based auth
 - **Pillow** - Image processing
 
-### Frontend (To be built)
-- **React 18** - UI framework
+### Frontend
+- **React 19 + TypeScript (Vite)** - UI framework
 - **React Router** - Navigation
 - **Axios** - API calls
 - **Tailwind CSS** - Styling
@@ -43,8 +42,8 @@ A comprehensive mental wellness platform built with Django (backend) and React (
 
 - Python 3.9 or higher
 - Node.js 18 or higher (for frontend)
-- MongoDB (local or Atlas cloud)
-- Anthropic API key (for AI companion)
+- PostgreSQL 14 or higher (local or cloud)
+- NVIDIA NIM API key (for AI companion)
 
 ## 🚀 Backend Setup
 
@@ -78,12 +77,15 @@ SECRET_KEY=your-secret-key-here
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 
-# MongoDB Configuration
-MONGODB_HOST=mongodb://localhost:27017/pathway
-MONGODB_DB=pathway
+# PostgreSQL Database
+DB_NAME=pathway
+DB_USER=postgres
+DB_PASSWORD=your-postgres-password-here
+DB_HOST=localhost
+DB_PORT=5432
 
-# Anthropic API (for AI Companion)
-ANTHROPIC_API_KEY=your-anthropic-api-key-here
+# NVIDIA NIM API Key (for AI Companion)
+ANTHROPIC_API_KEY=your-nvidia-api-key-here
 
 # CORS Settings
 CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
@@ -175,26 +177,17 @@ Supported languages:
 - Kannada (kn)
 - Malayalam (ml)
 
-## 📱 MongoDB Setup
+## 🗄️ PostgreSQL Setup
 
-### Option 1: Local MongoDB
-1. Download and install MongoDB Community Edition
-2. Start MongoDB service
-3. Use connection string: `mongodb://localhost:27017/pathway`
-
-### Option 2: MongoDB Atlas (Recommended)
-1. Create free account at mongodb.com/cloud/atlas
-2. Create a free cluster
-3. Create database user
-4. Whitelist IP address
-5. Get connection string and add to `.env`
-
-See `MONGODB_SETUP.md` for detailed instructions.
+1. Install PostgreSQL locally (or use a cloud provider like Neon / Supabase)
+2. Create a database named `pathway`
+3. Add your `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, and `DB_PORT` to `pathway-backend/.env`
+4. Run `python manage.py migrate` and `python manage.py populate_data`
 
 ## 🤖 AI Companion Setup
 
-1. Get API key from Anthropic: https://console.anthropic.com/
-2. Add to `.env` file: `ANTHROPIC_API_KEY=your-key-here`
+1. Get a free API key from NVIDIA NIM: https://build.nvidia.com
+2. Add to `.env` file: `ANTHROPIC_API_KEY=your-nvidia-key-here`
 3. AI will respond in user's selected language
 4. Personalized with user's chosen companion name
 

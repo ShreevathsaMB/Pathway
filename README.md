@@ -10,22 +10,20 @@ pathway/
 │   ├── users/          # User authentication & profiles
 │   ├── tasks/          # Daily tasks & streak system
 │   ├── community/      # Forums & discussions
-│   ├── ai_companion/   # AI chat with Claude API
+│   ├── ai_companion/   # AI chat companion
 │   ├── resources/      # Content library
 │   ├── safety/         # Emergency contacts & legal info
 │   └── README.md       # Backend documentation
 │
-├── pathway-frontend/    # React frontend (to be built)
-│   └── README.md       # Frontend documentation
-│
-├── MONGODB_SETUP.md    # MongoDB installation guide
+├── pathway-frontend/    # React + TypeScript + Vite frontend
+├── dev.ps1             # Run backend + frontend together (Windows)
 └── README.md           # This file
 ```
 
 ## 🌟 Key Features
 
 - **Daily Tasks & Streaks** - Build healthy habits with daily wellness activities
-- **AI Companion** - Personalized support with Claude AI in your language
+- **AI Companion** - Personalized support in your language
 - **Community Forums** - Connect with others facing similar challenges
 - **Resources Library** - Curated videos, articles, music, and meditation
 - **Safety Section** - Emergency contacts and legal information
@@ -41,9 +39,9 @@ pathway/
 |---|---|
 | ![Tasks](screenshots/taskpage.png) | ![Community](screenshots/communitypage.png) |
 
-| Resources Library | Mobile Landing |
-|---|---|
-| ![Resources](screenshots/resource%20page.png) | ![Landing](screenshots/mobile-landing-page.png) |
+| Resources Library |
+|---|
+| ![Resources](screenshots/resource%20page.png) |
 
 ---
 
@@ -59,7 +57,7 @@ pathway/
 2. **Create virtual environment**
    ```bash
    python -m venv venv
-   .\\venv\\Scripts\\activate  # Windows
+   .\venv\Scripts\activate  # Windows
    ```
 
 3. **Install dependencies**
@@ -67,17 +65,24 @@ pathway/
    pip install -r requirements.txt
    ```
 
-4. **Configure environment**
-   - Copy `.env.example` to `.env`
-   - Add your NVIDIA NIM API key (get a free one at https://build.nvidia.com)
-   - Configure your MongoDB connection string
+4. **Create PostgreSQL database**
+   - Install PostgreSQL and create a database named `pathway`:
+     ```sql
+     CREATE DATABASE pathway;
+     ```
 
-5. **Run migrations**
+5. **Configure environment**
+   - Copy `.env.example` to `.env`
+   - Set your PostgreSQL credentials (`DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`)
+   - Add your NVIDIA NIM API key (get a free one at https://build.nvidia.com)
+
+6. **Run migrations & seed initial data**
    ```bash
    python manage.py migrate
+   python manage.py populate_data
    ```
 
-6. **Start server**
+7. **Start server**
    ```bash
    python manage.py runserver
    ```
@@ -104,22 +109,27 @@ powershell -ExecutionPolicy Bypass -File .\dev.ps1
 
 - Python 3.9+
 - Node.js 18+ (for frontend)
-- MongoDB (local or Atlas)
+- PostgreSQL 14+ (local or cloud such as Neon / Supabase)
 - NVIDIA NIM API key (free at https://build.nvidia.com)
 
 ## 🗄️ Database Setup
 
-### MongoDB Options
+Pathway uses a single **PostgreSQL** database for everything (users & authentication, daily tasks, community posts/comments, AI companion conversations, resources, and safety data).
 
-**Option 1: MongoDB Atlas (Recommended)**
-- Free cloud database
-- No local installation needed
-- See `MONGODB_SETUP.md` for detailed setup
+### Option 1: Local PostgreSQL
+1. Download and install PostgreSQL from https://www.postgresql.org/download/
+2. Create a database named `pathway`
+3. Update `pathway-backend/.env`:
+   ```env
+   DB_NAME=pathway
+   DB_USER=postgres
+   DB_PASSWORD=your-postgres-password
+   DB_HOST=localhost
+   DB_PORT=5432
+   ```
 
-**Option 2: Local MongoDB**
-- Download from mongodb.com
-- Install and start service
-- Use connection: `mongodb://localhost:27017/pathway`
+### Option 2: Cloud PostgreSQL (Free Tiers)
+- Providers like **Neon** or **Supabase** work out of the box — just add the host, database name, user, password, and port to `pathway-backend/.env`.
 
 ## 🤖 AI Companion
 
@@ -156,9 +166,9 @@ See `pathway-backend/README.md` for complete API documentation.
 ## 🛠️ Technology Stack
 
 **Backend**
-- Django 4.2 + Django REST Framework
-- SQLite (Django auth) + MongoDB (flexible data)
-- Anthropic Claude API
+- Django 5.0 + Django REST Framework
+- PostgreSQL (`psycopg2-binary`)
+- NVIDIA NIM API
 - JWT Authentication
 
 **Frontend**
@@ -198,20 +208,18 @@ See `pathway-backend/README.md` for complete API documentation.
 ## 📊 Current Status
 
 ### ✅ Completed
-- Django project setup
+- Django project setup & PostgreSQL migration
 - Database models (all apps)
 - User authentication system
-- API structure
-- Admin interface
+- API structure & views
+- React frontend & admin interface
 
 ### 🚧 In Progress
-- API views and serializers for all apps
-- AI companion integration
-- Initial data population
+- Multi-language translations
+- AI companion enhancements
+- UI polish and bug fixes
 
 ### ⏳ Upcoming
-- React frontend development
-- Multi-language translations
 - Testing and deployment
 
 ## 🤝 Development
@@ -233,9 +241,7 @@ Access at: `http://localhost:8000/admin/`
 ## 📖 Documentation
 
 - **Backend**: See `pathway-backend/README.md`
-- **MongoDB Setup**: See `MONGODB_SETUP.md`
 - **API Docs**: Available after starting server
-
 
 ## 💡 Vision
 
@@ -250,15 +256,14 @@ To create a safe, supportive digital space where people can:
 
 Built with ❤️ to help people find their pathway to peace.
 
-
-## ?? Contributing
+## 🤝 Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get started, what areas need help most, and how to open a pull request.
 
-## ?? Security
+## 🔐 Security
 
 If you find a security vulnerability, please **do not** open a public issue. Read [SECURITY.md](SECURITY.md) for how to report it privately.
 
-## ?? License
+## 📄 License
 
-MIT � see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](LICENSE) for details.

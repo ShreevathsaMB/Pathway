@@ -64,7 +64,7 @@ git commit -m "docs: update CONTRIBUTING with backend tips"
 | 🔐 Backend | Guest mode, rate limiting, Google sign-in |
 | 🌍 Internationalization | Add helplines and legal info for countries outside India |
 | ⚖️ Content Review | Legal accuracy (IPC, POCSO, BNS) — lawyers and counselors welcome |
-| 🚀 Deployment | Low-cost hosting advice for Django + MongoDB + React |
+| 🚀 Deployment | Low-cost hosting advice for Django + PostgreSQL + React |
 
 ---
 
